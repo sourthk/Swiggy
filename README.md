@@ -6,10 +6,10 @@ Two ways to run it:
 
 | | On your laptop (`npm run dev`) | Hosted on Vercel |
 |---|---|---|
-| Swiggy data | **Live** from the Swiggy MCP (Food, Dineout, Scenes), with your Swiggy login | **Saved** Swiggy data from `server/snapshots` (real responses saved during live runs) |
+| Swiggy data | **Live** from the Swiggy MCP (Food, Dineout, Scenes), with your Swiggy login | **Live**, read-only (restaurants, menus, Dineout slots, events) using Swiggy tokens stored in Vercel; saved data from `server/snapshots` if they're missing or expired |
 | Use it for | Recording the demo video | Sharing a link with teammates or judges |
 
-The hosted copy can't use the live Swiggy MCP: Vercel can't keep a Swiggy login or a local `mcp-remote` process running, and a public link must never act on your personal Swiggy account. So it runs on saved data, and the presenter panel shows "saved data".
+Older note, no longer true: the hosted copy couldn't use the live Swiggy MCP: Vercel can't keep a Swiggy login or a local `mcp-remote` process running, and a public link must never act on your personal Swiggy account. So it runs on saved data, and the presenter panel shows "saved data".
 
 > **Competition rule:** material submitted for Food for Thought must not be published or shared on a public platform without Swiggy's approval. Keep the GitHub repository **private**, and set **Vercel Deployment Protection to All Deployments** so only people you give access to can open the link.
 
