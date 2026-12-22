@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'; import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { ADDRESS_ID, CAMPUS, SERVERS, PORT, ALLOWED_TOOLS } from './config.js';
 import * as P from './parsers.js';
 import { FIXTURES } from './fixtures.js';
@@ -20,16 +20,16 @@ try { fs.mkdirSync(SNAP_DIR, { recursive: true }); } catch { /* read-only file s
 // Vercel can't keep a Swiggy login or a local mcp-remote process alive, so a hosted
 // copy always runs on saved data. Live Swiggy MCP works when you run it locally.
 export const ON_VERCEL = !!process.env.VERCEL;
-const OFFLINE = ON_VERCEL || process.argv.includes('--offline') || process.env.OFFLINE === '1';
+const TOKENS = { food: process.env.SWIGGY_FOOD_TOKEN || process.env.SWIGGY_TOKEN || '', dineout: process.env.SWIGGY_DINEOUT_TOKEN || process.env.SWIGGY_TOKEN || '', scenes: process.env.SWIGGY_SCENES_TOKEN || process.env.SWIGGY_TOKEN || '' }; const HOSTED = ON_VERCEL || process.env.HOSTED === '1'; const OFFLINE = (HOSTED && !Object.values(TOKENS).some(Boolean)) || process.argv.includes('--offline') || process.env.OFFLINE === '1'; const PUBLIC_TOOLS = { food: ['search_restaurants', 'search_menu', 'get_restaurant_menu'], dineout: ['search_restaurants_dineout', 'get_available_slots', 'get_restaurant_details'], scenes: ['discover_events'] };
 
 // ---------------------------------------------------------------- MCP clients
 const clients = {};   // name -> Client
 const status = {};    // name -> 'connecting' | 'live' | 'error: ...' | 'offline'
-if (OFFLINE) for (const name of Object.keys(SERVERS)) status[name] = 'offline';
+if (OFFLINE) for (const name of Object.keys(SERVERS)) status[name] = 'offline'; else if (HOSTED) for (const name of Object.keys(SERVERS)) status[name] = TOKENS[name] ? 'ready' : 'offline';
 const queues = {};    // name -> promise chain, so cart calls never overlap
 const ready = {};     // name -> promise that settles when the connection attempt ends
 const RAW_DIR = path.join(SNAP_DIR, 'raw');
-fs.mkdirSync(RAW_DIR, { recursive: true });
+try { fs.mkdirSync(RAW_DIR, { recursive: true }); } catch { /* read-only on Vercel */ }
 
 function log(...a) { console.log('[swiggy]', ...a); }
 
@@ -38,7 +38,7 @@ const coolUntil = {}; // name -> time before which we don't contact Swiggy (afte
 const is429 = (t) => /\b429\b|too many requests|rate.?limit/i.test(String(t || ''));
 const mins = (ms) => Math.max(1, Math.round(ms / 60000));
 
-async function connectOnce(name) {
+async function connectHosted(name) { if (!TOKENS[name]) throw new Error('no Swiggy token set on the server'); const transport = new StreamableHTTPClientTransport(new URL(SERVERS[name]), { requestInit: { headers: { Authorization: 'Bearer ' + TOKENS[name] } } }); const client = new Client({ name: 'swiggy-campus-prototype', version: '1.0.0' }); client.onclose = () => { if (clients[name] === client) delete clients[name]; }; try { await client.connect(transport, { timeout: 8000 }); clients[name] = client; status[name] = 'live'; log(name + ': connected over HTTP'); } catch (e) { try { await transport.close(); } catch { /* gone */ } const m = String(e?.message || e); throw new Error(/401|unauthori[sz]ed|invalid.?token|expired/i.test(m) ? 'Swiggy token expired or invalid - update the tokens in Vercel' : m); } } async function connectOnce(name) { if (HOSTED) return connectHosted(name);
   lastErr[name] = '';
   const transport = new StdioClientTransport({
     command: process.platform === 'win32' ? 'npx.cmd' : 'npx',
@@ -91,21 +91,21 @@ async function connectNow(name) {
   if (OFFLINE) { status[name] = 'offline'; return; }
   if (clients[name]) return;
   if (coolUntil[name] > Date.now()) return; // still cooling down after a 429
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= (HOSTED ? 1 : 2); attempt++) {
     status[name] = attempt === 1 ? 'connecting' : 'connecting (try 2 of 2)';
     try { await connectOnce(name); coolTry[name] = 0; return; } catch (e) {
       const why = lastErr[name] || e?.message || String(e);
       log(`${name}: could not connect (try ${attempt}) -`, why);
       if (is429(why) || is429(e?.message) || is429(JSON.stringify(e?.data || ''))) { coolDown(name); return; }
       status[name] = 'error: ' + why;
-      if (attempt < 2) await new Promise((r) => setTimeout(r, 8000));
+      if (HOSTED) { coolUntil[name] = Date.now() + 60000; return; } if (attempt < 2) await new Promise((r) => setTimeout(r, 8000));
     }
   }
   log(`${name}: still not connected. The app uses saved Swiggy data. Press Reconnect in the presenter panel, or run "npm run fresh-login".`);
 }
 
 async function call(server, tool, args = {}) {
-  if (!ALLOWED_TOOLS[server]?.includes(tool)) throw new Error(`Tool ${server}.${tool} is not allowed in this prototype`);
+  if (!ALLOWED_TOOLS[server]?.includes(tool)) throw new Error(`Tool ${server}.${tool} is not allowed in this prototype`); if (HOSTED && !PUBLIC_TOOLS[server]?.includes(tool)) throw new Error(tool + ' is not used on the public site'); if (HOSTED && !clients[server] && !OFFLINE) await connect(server);
   // still logging in? wait for it instead of failing
   if (!clients[server] && ready[server] && !OFFLINE) await Promise.race([ready[server], new Promise((r) => setTimeout(r, 240000))]);
   const client = clients[server];
@@ -113,7 +113,7 @@ async function call(server, tool, args = {}) {
   if (coolUntil[server] > Date.now()) throw new Error(`${server}: Swiggy asked us to slow down; using saved data for ${mins(coolUntil[server] - Date.now())} min`);
   const run = async () => {
     let res;
-    try { res = await client.callTool({ name: tool, arguments: args }, undefined, { timeout: 60000 }); } catch (e) {
+    try { res = await client.callTool({ name: tool, arguments: args }, undefined, { timeout: HOSTED ? 12000 : 60000 }); } catch (e) {
       if (is429(e?.message)) { coolUntil[server] = Date.now() + 120000; status[server] = 'live (Swiggy asked us to slow down: saved data for 2 min)'; setTimeout(() => { if (clients[server]) status[server] = 'live'; }, 120000); }
       throw e;
     }
@@ -138,7 +138,7 @@ async function call(server, tool, args = {}) {
 const keyFile = (key) => path.join(SNAP_DIR, key.replace(/[^a-z0-9._-]+/gi, '_').slice(0, 120) + '.json');
 
 const SNAP_VERSION = 2; // bump when parsers change, so older snapshots are ignored
-function saveSnap(key, data) {
+const memSnap = {}; function saveSnap(key, data) { memSnap[key] = { v: SNAP_VERSION, savedAt: new Date().toISOString(), data };
   try { fs.writeFileSync(keyFile(key), JSON.stringify({ v: SNAP_VERSION, savedAt: new Date().toISOString(), data })); } catch { /* ignore */ }
 }
 function loadSnap(key) {
@@ -152,7 +152,7 @@ function loadSnap(key) {
 // prototype well under Swiggy's request limits while browsing back and forth.
 const FRESH_MS = 10 * 60000;
 async function liveOrSnapshot(key, fetcher, fixtureParse) {
-  const recent = loadSnap(key);
+  const recent = memSnap[key] || loadSnap(key);
   if (recent && !OFFLINE && Date.now() - new Date(recent.savedAt).getTime() < FRESH_MS) {
     return { source: 'live', fetchedAt: recent.savedAt, data: recent.data, cached: true };
   }
@@ -181,11 +181,11 @@ const wrap = (fn) => async (req, res) => {
   try { res.json(await fn(req)); } catch (e) { log('error:', e.message); res.status(502).json({ error: e.message }); }
 };
 
-app.get('/api/status', (_req, res) => res.json({ status, campus: CAMPUS, addressId: ON_VERCEL ? null : ADDRESS_ID, offline: OFFLINE, hosted: ON_VERCEL }));
+app.get('/api/status', (_req, res) => res.json({ status, campus: CAMPUS, addressId: HOSTED ? null : ADDRESS_ID, offline: OFFLINE, hosted: HOSTED })); app.get('/api/health', async (_req, res) => { const out = {}; for (const name of Object.keys(SERVERS)) out[name] = TOKENS[name] || !HOSTED ? null : 'no token set'; try { await call('food', 'search_restaurants', { addressId: ADDRESS_ID, query: 'pizza' }); out.food = 'live'; } catch (e) { out.food = e.message; } out.dineout = status.dineout; out.scenes = status.scenes; res.json({ hosted: HOSTED, offline: OFFLINE, swiggy: out, checkedAt: new Date().toISOString() }); });
 
 // Presenter panel "Reconnect": retry any Swiggy server that isn't live, one at a time.
 let reconnecting = false;
-app.post('/api/reconnect', (_req, res) => {
+app.post('/api/reconnect', (_req, res) => { if (HOSTED) { for (const n of Object.keys(SERVERS)) delete coolUntil[n]; return res.json({ ok: true }); }
   if (OFFLINE) return res.json({ ok: false, offline: true });
   const cooling = Object.keys(SERVERS).filter((n) => !clients[n] && coolUntil[n] > Date.now());
   if (cooling.length) return res.json({ ok: false, cooling: true, waitMin: Math.max(...cooling.map((n) => mins(coolUntil[n] - Date.now()))) });
@@ -243,7 +243,7 @@ app.get('/api/food/menu/:id', wrap(async (req) => {
 // body: { food: [{restaurantId, restaurantName, items:[{id, qty}], coupon: 'best'|'none'}] }
 app.post('/api/basket/price', wrap(async (req) => {
   const { food = [] } = req.body || {};
-  const result = { food: [], paymentOptions: [], errors: [] };
+  const result = { food: [], paymentOptions: [], errors: [] }; if (HOSTED) { result.publicEstimate = true; for (const order of food) { const key = 'price_' + order.restaurantId + '_' + order.items.map((i) => i.id + 'x' + i.qty).sort().join('-') + '_' + (order.coupon || 'best'); const snap = loadSnap(key); result.food.push(snap ? { restaurantId: order.restaurantId, source: 'snapshot', fetchedAt: snap.savedAt, data: snap.data } : { restaurantId: order.restaurantId, source: 'estimate', data: null }); if (snap?.data?.paymentOptions?.length) result.paymentOptions = snap.data.paymentOptions; } return result; }
   let touched = false; // did we actually put anything in the real Swiggy carts?
   for (const order of food) {
     const key = `price_${order.restaurantId}_${order.items.map((i) => i.id + 'x' + i.qty).sort().join('-')}_${order.coupon || 'best'}`;
@@ -306,7 +306,7 @@ app.get('/api/dineout/slots/:id', wrap(async (req) => {
     });
 }));
 
-app.post('/api/cleanup', wrap(async () => {
+app.post('/api/cleanup', wrap(async () => { if (HOSTED) return { ok: true };
   await call('food', 'flush_food_cart', {}).catch(() => {});
   return { ok: true };
 }));
