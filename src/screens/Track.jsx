@@ -88,7 +88,7 @@ export default function SoloOrder({ ctx }) {
         <div className="bold" style={{ marginBottom: 6 }}>Order summary</div>
         {o.items.map((x) => <div key={x.item.id} className="ln"><span>{x.qty} × {x.item.name}</span><span>₹{x.qty * x.item.price}</span></div>)}
         <div className="ln tot"><span>Paid</span><span>{rs(o.paise)}</span></div>
-        <div className="tiny" style={{ marginTop: 4 }}>Delivering to College: 602B, B-27, SPJIMR &amp; Bhavans, Andheri West</div>
+        <div className="tiny" style={{ marginTop: 4 }}>Delivering to College: Hostel Block B, SPJIMR, Andheri West</div>
       </div>
       {delivered && (
         <div className="card flat" style={{ textAlign: 'center' }}>
