@@ -32,7 +32,7 @@ export default function Home({ ctx }) {
           <div className="sw-top">
             <div className="sw-loc" onClick={() => (campus ? setCampusSheet(true) : null)}>
               <div className="sw-loc1">{v === 'im' ? '19 mins' : 'College'} <span className="chev-r">›</span></div>
-              <div className="sw-loc2">{v === 'im' ? 'To College: ' : ''}602B, B-27, SPJIMR, Andheri West, SPJIMR &amp; Bhavans</div>
+              <div className="sw-loc2">{v === 'im' ? 'To College: ' : ''}Hostel Block B, SPJIMR, Andheri West, Mumbai</div>
             </div>
             {campus
               ? <button className="sw-wrapped" onClick={() => setWrapped(true)} aria-label="Campus Wrapped"><span className="sw-wr-ring"><span>🎁</span></span><b>Wrapped</b></button>
