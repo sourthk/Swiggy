@@ -1,0 +1,1775 @@
+{
+  "_readme": "ALL simulated data for the prototype lives here. Restaurants, dishes, menus, prices, bills, coupons, Dineout slots are NOT here: those come live from Swiggy. Edit freely; keep the JSON valid (commas, quotes).",
+  "campus": {
+    "name": "SPJIMR",
+    "area": "Andheri West",
+    "verifiedVia": "Swiggy Student Rewards",
+    "studentsOnSwiggy": 1340,
+    "otherCampuses": [
+      "IIT Bombay",
+      "NMIMS",
+      "Jai Hind College",
+      "Mithibai College"
+    ],
+    "streak": {
+      "today": 412,
+      "target": 500,
+      "hoursLeft": 6,
+      "days": 9
+    }
+  },
+  "hostId": "kabir",
+  "members": [
+    {
+      "id": "kabir",
+      "name": "Kabir",
+      "you": true,
+      "color": "#FC8019",
+      "diet": "nonveg",
+      "budget": 330,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "color": "#5B8DEF",
+      "diet": "nonveg",
+      "budget": 320,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "color": "#E85D9E",
+      "diet": "veg",
+      "budget": 300,
+      "craving": "paneer",
+      "vote": "biryani",
+      "drink": false
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "color": "#2BAE66",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "sneha",
+      "name": "Sneha",
+      "color": "#9B6DD6",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true,
+      "shareWith": "ananya"
+    },
+    {
+      "id": "ananya",
+      "name": "Ananya",
+      "color": "#E0A526",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": false,
+      "shareWith": "sneha"
+    }
+  ],
+  "squads": [
+    {
+      "id": "wingb",
+      "name": "Wing B",
+      "emoji": "🏠",
+      "kind": "Hostel wing",
+      "members": [
+        "kabir",
+        "rohan",
+        "priya",
+        "arjun",
+        "sneha",
+        "ananya"
+      ],
+      "late": "arjun",
+      "score": 1240,
+      "lastOrder": "Biryani run · Tue 11:48 PM",
+      "listed": true
+    },
+    {
+      "id": "brandroom",
+      "name": "Brand Room",
+      "emoji": "📣",
+      "kind": "Marketing club",
+      "members": [
+        "kabir",
+        "tara",
+        "nikhil",
+        "aisha",
+        "priya",
+        "zoya",
+        "arnav",
+        "kriti"
+      ],
+      "late": "arnav",
+      "score": 2110,
+      "lastOrder": "Pizza before the brand quiz · Sun",
+      "listed": true
+    },
+    {
+      "id": "casecrew",
+      "name": "Case Comp Crew",
+      "emoji": "🧠",
+      "kind": "Friend gang",
+      "members": [
+        "kabir",
+        "meera",
+        "dev",
+        "ishita",
+        "rohan"
+      ],
+      "late": "dev",
+      "score": 980,
+      "lastOrder": "3 am deck-night biryani · Fri",
+      "listed": false
+    },
+    {
+      "id": "cricket",
+      "name": "Sunday Cricket",
+      "emoji": "🏏",
+      "kind": "Sports gang",
+      "members": [
+        "kabir",
+        "arjun",
+        "vikram",
+        "sid",
+        "rahul",
+        "aman",
+        "karan",
+        "yash",
+        "neel"
+      ],
+      "late": "karan",
+      "score": 860,
+      "lastOrder": "Post-match rolls · Sun",
+      "listed": true
+    }
+  ],
+  "poll": {
+    "question": "What are you craving tonight?",
+    "options": [
+      "biryani",
+      "pizza",
+      "burger",
+      "rolls",
+      "chinese",
+      "momos",
+      "dosa",
+      "paneer",
+      "shawarma",
+      "sandwich",
+      "salad",
+      "cake"
+    ],
+    "labels": {
+      "biryani": "🍛 Biryani",
+      "pizza": "🍕 Pizza",
+      "burger": "🍔 Burgers",
+      "rolls": "🌯 Rolls",
+      "chinese": "🥡 Chinese",
+      "momos": "🥟 Momos",
+      "dosa": "🥞 South Indian",
+      "paneer": "🍲 North Indian",
+      "shawarma": "🥙 Shawarma",
+      "sandwich": "🥪 Sandwiches",
+      "salad": "🥗 Healthy",
+      "cake": "🍰 Desserts"
+    },
+    "closesInSeconds": 120,
+    "voteDelays": {
+      "rohan": 1.2,
+      "priya": 2.0,
+      "arjun": 2.8,
+      "sneha": 3.6,
+      "ananya": 4.3
+    },
+    "icons": {
+      "biryani": "🍛",
+      "pizza": "🍕",
+      "burger": "🍔",
+      "rolls": "🌯",
+      "chinese": "🥡",
+      "momos": "🥟",
+      "dosa": "🥞",
+      "paneer": "🍲",
+      "shawarma": "🥙",
+      "sandwich": "🥪",
+      "salad": "🥗",
+      "cake": "🍰"
+    },
+    "names": {
+      "biryani": "Biryani",
+      "pizza": "Pizza",
+      "burger": "Burgers",
+      "rolls": "Rolls",
+      "chinese": "Chinese",
+      "momos": "Momos",
+      "dosa": "South Indian",
+      "paneer": "North Indian",
+      "shawarma": "Shawarma",
+      "sandwich": "Sandwiches",
+      "salad": "Healthy",
+      "cake": "Desserts"
+    }
+  },
+  "decider": {
+    "taxEstimate": 0.135,
+    "restaurantsToRead": 4,
+    "drinksQuery": "cold drink",
+    "instamartFeeBuffer": 6,
+    "dineoutQuery": "cafe"
+  },
+  "pay": {
+    "lockSeconds": 300,
+    "paysAfter": {
+      "rohan": 2.5,
+      "priya": 4.5,
+      "sneha": 6.0,
+      "ananya": 7.5
+    },
+    "upiApps": [
+      "GPay",
+      "PhonePe",
+      "Paytm",
+      "BHIM"
+    ]
+  },
+  "tab": {
+    "history": [
+      {
+        "id": "t1",
+        "who": "priya",
+        "owesTo": "kabir",
+        "amount": 140,
+        "what": "Maggi + chai run",
+        "when": "Tue",
+        "settled": true
+      },
+      {
+        "id": "t2",
+        "who": "kabir",
+        "owesTo": "rohan",
+        "amount": 95,
+        "what": "Late-night rolls",
+        "when": "Sat",
+        "settled": false
+      }
+    ],
+    "treats": [
+      {
+        "who": "rohan",
+        "what": "Birthday biryani",
+        "when": "3 Dec"
+      },
+      {
+        "who": "sneha",
+        "what": "Got the PPO 🎉",
+        "when": "29 Nov"
+      },
+      {
+        "who": "kabir",
+        "what": "Case comp win",
+        "when": "20 Nov"
+      }
+    ],
+    "treatOrder": [
+      "kabir",
+      "rohan",
+      "priya",
+      "arjun",
+      "sneha",
+      "ananya"
+    ],
+    "reminderTime": "9:41 PM"
+  },
+  "play": {
+    "pointsPerJoin": 10,
+    "titles": [
+      {
+        "id": "midnight",
+        "name": "Midnight Squad",
+        "emoji": "🌙",
+        "rule": "Most orders after 11 PM this month",
+        "progress": 7,
+        "goal": 8
+      },
+      {
+        "id": "budget",
+        "name": "Budget Ninjas",
+        "emoji": "🥷",
+        "rule": "Lowest average per-head spend",
+        "progress": 5,
+        "goal": 10
+      },
+      {
+        "id": "eatright",
+        "name": "EatRight Champions",
+        "emoji": "🥗",
+        "rule": "Most EatRight dishes ordered",
+        "progress": 2,
+        "goal": 10
+      },
+      {
+        "id": "regular",
+        "name": "Campus Regular",
+        "emoji": "⭐",
+        "rule": "Most order occasions (opt-in)",
+        "progress": 11,
+        "goal": 15,
+        "optIn": true
+      }
+    ],
+    "wrapped": {
+      "month": "December",
+      "ordersTogether": 14,
+      "topCraving": "Biryani",
+      "peakTime": "11:40 PM",
+      "treats": 3,
+      "savedOnFees": 386,
+      "mvp": "rohan",
+      "mvpLine": "joined every single order"
+    }
+  },
+  "trending": {
+    "queries": [
+      "biryani",
+      "pizza",
+      "rolls",
+      "burger"
+    ],
+    "note": "Order counts and rank arrows below are simulated. Dishes, restaurants and prices are live.",
+    "counts": [
+      {
+        "orders": 312,
+        "move": "up",
+        "by": 2
+      },
+      {
+        "orders": 287,
+        "move": "same"
+      },
+      {
+        "orders": 241,
+        "move": "up",
+        "by": 1
+      },
+      {
+        "orders": 198,
+        "move": "new"
+      },
+      {
+        "orders": 176,
+        "move": "down",
+        "by": 2
+      },
+      {
+        "orders": 154,
+        "move": "up",
+        "by": 3
+      },
+      {
+        "orders": 133,
+        "move": "down",
+        "by": 1
+      },
+      {
+        "orders": 119,
+        "move": "new"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "id": "nightfuel",
+      "brand": "FizzUp",
+      "title": "Late-night squad deal",
+      "burst": "₹150 OFF",
+      "text": "Squad orders of 5+ after 11 pm",
+      "value": 150,
+      "appliesTo": "food",
+      "minSquad": 5,
+      "validity": "Till 22 Dec",
+      "terms": [
+        "Squad orders of 5+ people",
+        "11 pm to 3 am",
+        "Once per squad per night"
+      ],
+      "squadsUsed": 86,
+      "color": "#C2410C",
+      "ink": "#fff",
+      "art": "🍕"
+    },
+    {
+      "id": "freedrink",
+      "brand": "BrewBox",
+      "title": "Biryani + a cold drink",
+      "burst": "FREE DRINK",
+      "text": "A soft drink with any biryani",
+      "value": 40,
+      "appliesTo": "food",
+      "minSquad": 1,
+      "validity": "This week",
+      "terms": [
+        "Any biryani on the order",
+        "One drink per order"
+      ],
+      "squadsUsed": 212,
+      "color": "#B45309",
+      "ink": "#fff",
+      "art": "🥤"
+    },
+    {
+      "id": "snacks",
+      "brand": "CrunchCo",
+      "title": "Study-night snack combo",
+      "burst": "₹30 OFF",
+      "text": "Snacks and sides with any squad order",
+      "value": 30,
+      "appliesTo": "food",
+      "minSquad": 1,
+      "validity": "Weeknights",
+      "terms": [
+        "Snacks or sides on a food order",
+        "Weeknights after 9 pm"
+      ],
+      "squadsUsed": 143,
+      "color": "#1A43B8",
+      "ink": "#fff",
+      "art": "🍿"
+    }
+  ],
+  "cup": {
+    "endsInDays": 9,
+    "prize": "Winning squad: a Dineout squad night + 1 month of Swiggy One",
+    "squads": [
+      {
+        "id": "brandroom",
+        "name": "Brand Room",
+        "score": 2110,
+        "orders": 31,
+        "joinRate": 88
+      },
+      {
+        "id": "h3",
+        "name": "Hostel 3 Ballers",
+        "score": 1580,
+        "orders": 26,
+        "joinRate": 81
+      },
+      {
+        "id": "ff",
+        "name": "Finance Forum",
+        "score": 1270,
+        "orders": 19,
+        "joinRate": 74
+      },
+      {
+        "id": "wingb",
+        "name": "Wing B",
+        "score": 1240,
+        "orders": 14,
+        "joinRate": 92
+      },
+      {
+        "id": "drama",
+        "name": "Night Canteen Crew",
+        "score": 990,
+        "orders": 15,
+        "joinRate": 63
+      },
+      {
+        "id": "casecrew",
+        "name": "Case Comp Crew",
+        "score": 980,
+        "orders": 12,
+        "joinRate": 90
+      },
+      {
+        "id": "cricket",
+        "name": "Sunday Cricket",
+        "score": 860,
+        "orders": 11,
+        "joinRate": 70
+      }
+    ],
+    "regulars": [
+      {
+        "name": "Ishaan M.",
+        "occasions": 24
+      },
+      {
+        "name": "Meher K.",
+        "occasions": 21
+      },
+      {
+        "name": "Dev S.",
+        "occasions": 19
+      },
+      {
+        "name": "Tara P.",
+        "occasions": 17
+      }
+    ],
+    "you": {
+      "name": "Kabir (you)",
+      "occasions": 16
+    },
+    "campuses": [
+      {
+        "name": "IIT Bombay",
+        "score": 48200,
+        "streak": 14
+      },
+      {
+        "name": "SPJIMR",
+        "score": 41760,
+        "streak": 9,
+        "you": true
+      },
+      {
+        "name": "NMIMS",
+        "score": 39900,
+        "streak": 6
+      },
+      {
+        "name": "Mithibai College",
+        "score": 31250,
+        "streak": 11
+      },
+      {
+        "name": "Jai Hind College",
+        "score": 27400,
+        "streak": 4
+      },
+      {
+        "name": "St. Xavier's",
+        "score": 25180,
+        "streak": 8
+      }
+    ],
+    "titles": [
+      {
+        "name": "Midnight Squad",
+        "emoji": "🌙",
+        "holder": "Hostel 3 Ballers"
+      },
+      {
+        "name": "Budget Ninjas",
+        "emoji": "🥷",
+        "holder": "Wing B"
+      },
+      {
+        "name": "EatRight Champions",
+        "emoji": "🥗",
+        "holder": "Finance Forum"
+      },
+      {
+        "name": "Most Adventurous",
+        "emoji": "🧭",
+        "holder": "Brand Room",
+        "rule": "most new restaurants tried"
+      }
+    ],
+    "streakNote": "Builds on Swiggy Campus Streaks: hit the campus target, everyone who ordered gets Swiggy Cash."
+  },
+  "events": [
+    {
+      "id": "finale",
+      "title": "Quad Cup finale: squad night",
+      "date": "2026-12-28",
+      "dateLabel": "Sun 28 Dec · 8 pm",
+      "liveVenue": true,
+      "host": "Hosted by the restaurant · sponsored by Swiggy",
+      "going": 38
+    },
+    {
+      "id": "maggi",
+      "title": "Midnight Maggi Drop",
+      "dateLabel": "Exam week · 11 pm–2 am",
+      "host": "Run in the Swiggy app · sponsored by CrunchCo",
+      "going": 214,
+      "emoji": "🍜"
+    },
+    {
+      "id": "fest",
+      "title": "Fest week food offers",
+      "dateLabel": "10–12 Jan",
+      "host": "With the SPJIMR fest committee",
+      "going": 402,
+      "emoji": "🎪"
+    }
+  ],
+  "chips": {
+    "lateNightHours": [
+      "till 3 am",
+      "till 2 am",
+      "till 4 am",
+      "till 2:30 am",
+      "24 hours"
+    ],
+    "dineoutStudentWindow": [
+      15,
+      19
+    ]
+  },
+  "newNearCampus": {
+    "boostIndex": 1,
+    "openedLabels": [
+      "Opened 6 days ago",
+      "Opened 2 weeks ago",
+      "Opened this month",
+      "Opened 3 weeks ago"
+    ]
+  },
+  "campusWrapped": {
+    "title": "SPJIMR Wrapped",
+    "period": "December 2026",
+    "orders": 14820,
+    "perStudent": 11,
+    "streakDays": 9,
+    "biryanis": 1240,
+    "biryaniWeeks": 3,
+    "peakTime": "11:40 PM",
+    "lateNights": 86,
+    "newPlaces": 41,
+    "topSquad": "Brand Room",
+    "topDishes": [
+      "Biryani",
+      "Momos",
+      "Rolls",
+      "Pizza",
+      "Cold coffee"
+    ],
+    "you": {
+      "persona": "Night Owl",
+      "personaLine": "9 of your 16 orders landed after 11 PM.",
+      "orders": 16,
+      "squadOrders": 11,
+      "treats": 0,
+      "topCraving": "Biryani",
+      "newPlaces": 5
+    }
+  },
+  "onboarding": {
+    "campuses": [
+      {
+        "name": "SPJIMR",
+        "city": "Andheri West, Mumbai",
+        "lat": 19.125,
+        "lng": 72.8338,
+        "id": "spjimr",
+        "domain": "spjimr.org",
+        "full": "S. P. Jain Institute of Management & Research"
+      },
+      {
+        "name": "Mithibai College",
+        "city": "Vile Parle, Mumbai",
+        "lat": 19.103,
+        "lng": 72.8372
+      },
+      {
+        "name": "Narsee Monjee College",
+        "city": "Vile Parle, Mumbai",
+        "lat": 19.104,
+        "lng": 72.8362
+      },
+      {
+        "name": "NMIMS Mumbai",
+        "city": "Vile Parle, Mumbai",
+        "lat": 19.1035,
+        "lng": 72.837
+      },
+      {
+        "name": "IIT Bombay",
+        "city": "Powai, Mumbai",
+        "lat": 19.1334,
+        "lng": 72.9133
+      },
+      {
+        "name": "IIM Mumbai",
+        "city": "Powai, Mumbai",
+        "lat": 19.1309,
+        "lng": 72.9069
+      },
+      {
+        "name": "K J Somaiya Institute of Management",
+        "city": "Vidyavihar, Mumbai",
+        "lat": 19.073,
+        "lng": 72.9
+      },
+      {
+        "name": "TISS Mumbai",
+        "city": "Deonar, Mumbai",
+        "lat": 19.044,
+        "lng": 72.913
+      },
+      {
+        "name": "ICT Mumbai",
+        "city": "Matunga, Mumbai",
+        "lat": 19.024,
+        "lng": 72.858
+      },
+      {
+        "name": "Welingkar Institute",
+        "city": "Matunga, Mumbai",
+        "lat": 19.023,
+        "lng": 72.85
+      },
+      {
+        "name": "JBIMS",
+        "city": "Churchgate, Mumbai",
+        "lat": 18.931,
+        "lng": 72.825
+      },
+      {
+        "name": "St. Xavier's College, Mumbai",
+        "city": "Fort, Mumbai",
+        "lat": 18.943,
+        "lng": 72.831
+      },
+      {
+        "name": "Jai Hind College",
+        "city": "Churchgate, Mumbai",
+        "lat": 18.934,
+        "lng": 72.824
+      },
+      {
+        "name": "IIT Bhilai",
+        "city": "Bhilai",
+        "lat": 21.19,
+        "lng": 81.38
+      },
+      {
+        "name": "IIT Bhubaneswar",
+        "city": "Bhubaneswar",
+        "lat": 20.15,
+        "lng": 85.67
+      },
+      {
+        "name": "IIT Delhi",
+        "city": "New Delhi",
+        "lat": 28.545,
+        "lng": 77.193
+      },
+      {
+        "name": "IIT Dharwad",
+        "city": "Dharwad",
+        "lat": 15.46,
+        "lng": 75.01
+      },
+      {
+        "name": "IIT Gandhinagar",
+        "city": "Gandhinagar",
+        "lat": 23.21,
+        "lng": 72.68
+      },
+      {
+        "name": "IIT Goa",
+        "city": "Goa",
+        "lat": 15.42,
+        "lng": 73.98
+      },
+      {
+        "name": "IIT Guwahati",
+        "city": "Guwahati",
+        "lat": 26.19,
+        "lng": 91.69
+      },
+      {
+        "name": "IIT Hyderabad",
+        "city": "Hyderabad",
+        "lat": 17.59,
+        "lng": 78.12
+      },
+      {
+        "name": "IIT Indore",
+        "city": "Indore",
+        "lat": 22.52,
+        "lng": 75.92
+      },
+      {
+        "name": "IIT Jammu",
+        "city": "Jammu",
+        "lat": 32.8,
+        "lng": 74.89
+      },
+      {
+        "name": "IIT Jodhpur",
+        "city": "Jodhpur",
+        "lat": 26.47,
+        "lng": 73.11
+      },
+      {
+        "name": "IIT Kanpur",
+        "city": "Kanpur",
+        "lat": 26.51,
+        "lng": 80.23
+      },
+      {
+        "name": "IIT Kharagpur",
+        "city": "Kharagpur",
+        "lat": 22.31,
+        "lng": 87.31
+      },
+      {
+        "name": "IIT Madras",
+        "city": "Chennai",
+        "lat": 12.99,
+        "lng": 80.23
+      },
+      {
+        "name": "IIT Mandi",
+        "city": "Mandi",
+        "lat": 31.78,
+        "lng": 76.99
+      },
+      {
+        "name": "IIT Palakkad",
+        "city": "Palakkad",
+        "lat": 10.8,
+        "lng": 76.73
+      },
+      {
+        "name": "IIT Patna",
+        "city": "Patna",
+        "lat": 25.53,
+        "lng": 84.85
+      },
+      {
+        "name": "IIT Roorkee",
+        "city": "Roorkee",
+        "lat": 29.86,
+        "lng": 77.89
+      },
+      {
+        "name": "IIT Ropar",
+        "city": "Rupnagar",
+        "lat": 30.97,
+        "lng": 76.47
+      },
+      {
+        "name": "IIT Tirupati",
+        "city": "Tirupati",
+        "lat": 13.72,
+        "lng": 79.59
+      },
+      {
+        "name": "IIT (BHU) Varanasi",
+        "city": "Varanasi",
+        "lat": 25.26,
+        "lng": 82.99
+      },
+      {
+        "name": "IIT (ISM) Dhanbad",
+        "city": "Dhanbad",
+        "lat": 23.81,
+        "lng": 86.44
+      },
+      {
+        "name": "NIT Agartala",
+        "city": "Agartala",
+        "lat": 23.84,
+        "lng": 91.42
+      },
+      {
+        "name": "NIT Allahabad (MNNIT)",
+        "city": "Prayagraj",
+        "lat": 25.49,
+        "lng": 81.86
+      },
+      {
+        "name": "NIT Andhra Pradesh",
+        "city": "Tadepalligudem",
+        "lat": 16.81,
+        "lng": 81.53
+      },
+      {
+        "name": "NIT Arunachal Pradesh",
+        "city": "Jote",
+        "lat": 27.1,
+        "lng": 93.7
+      },
+      {
+        "name": "NIT Bhopal (MANIT)",
+        "city": "Bhopal",
+        "lat": 23.21,
+        "lng": 77.41
+      },
+      {
+        "name": "NIT Calicut",
+        "city": "Kozhikode",
+        "lat": 11.32,
+        "lng": 75.93
+      },
+      {
+        "name": "NIT Delhi",
+        "city": "Delhi",
+        "lat": 28.84,
+        "lng": 77.1
+      },
+      {
+        "name": "NIT Durgapur",
+        "city": "Durgapur",
+        "lat": 23.55,
+        "lng": 87.29
+      },
+      {
+        "name": "NIT Goa",
+        "city": "Goa",
+        "lat": 15.17,
+        "lng": 74.04
+      },
+      {
+        "name": "NIT Hamirpur",
+        "city": "Hamirpur",
+        "lat": 31.71,
+        "lng": 76.53
+      },
+      {
+        "name": "NIT Jaipur (MNIT)",
+        "city": "Jaipur",
+        "lat": 26.86,
+        "lng": 75.81
+      },
+      {
+        "name": "NIT Jalandhar",
+        "city": "Jalandhar",
+        "lat": 31.4,
+        "lng": 75.54
+      },
+      {
+        "name": "NIT Jamshedpur",
+        "city": "Jamshedpur",
+        "lat": 22.78,
+        "lng": 86.14
+      },
+      {
+        "name": "NIT Karnataka, Surathkal",
+        "city": "Surathkal",
+        "lat": 13.01,
+        "lng": 74.79
+      },
+      {
+        "name": "NIT Kurukshetra",
+        "city": "Kurukshetra",
+        "lat": 29.95,
+        "lng": 76.82
+      },
+      {
+        "name": "NIT Manipur",
+        "city": "Imphal",
+        "lat": 24.81,
+        "lng": 93.94
+      },
+      {
+        "name": "NIT Meghalaya",
+        "city": "Shillong",
+        "lat": 25.61,
+        "lng": 91.9
+      },
+      {
+        "name": "NIT Mizoram",
+        "city": "Aizawl",
+        "lat": 23.73,
+        "lng": 92.72
+      },
+      {
+        "name": "NIT Nagaland",
+        "city": "Dimapur",
+        "lat": 25.76,
+        "lng": 93.53
+      },
+      {
+        "name": "NIT Nagpur (VNIT)",
+        "city": "Nagpur",
+        "lat": 21.12,
+        "lng": 79.05
+      },
+      {
+        "name": "NIT Patna",
+        "city": "Patna",
+        "lat": 25.62,
+        "lng": 85.17
+      },
+      {
+        "name": "NIT Puducherry",
+        "city": "Karaikal",
+        "lat": 10.98,
+        "lng": 79.84
+      },
+      {
+        "name": "NIT Raipur",
+        "city": "Raipur",
+        "lat": 21.25,
+        "lng": 81.6
+      },
+      {
+        "name": "NIT Rourkela",
+        "city": "Rourkela",
+        "lat": 22.25,
+        "lng": 84.9
+      },
+      {
+        "name": "NIT Sikkim",
+        "city": "Ravangla",
+        "lat": 27.33,
+        "lng": 88.61
+      },
+      {
+        "name": "NIT Silchar",
+        "city": "Silchar",
+        "lat": 24.76,
+        "lng": 92.79
+      },
+      {
+        "name": "NIT Srinagar",
+        "city": "Srinagar",
+        "lat": 34.12,
+        "lng": 74.84
+      },
+      {
+        "name": "NIT Surat (SVNIT)",
+        "city": "Surat",
+        "lat": 21.17,
+        "lng": 72.79
+      },
+      {
+        "name": "NIT Tiruchirappalli",
+        "city": "Tiruchirappalli",
+        "lat": 10.76,
+        "lng": 78.81
+      },
+      {
+        "name": "NIT Uttarakhand",
+        "city": "Srinagar (Garhwal)",
+        "lat": 30.23,
+        "lng": 78.8
+      },
+      {
+        "name": "NIT Warangal",
+        "city": "Warangal",
+        "lat": 17.98,
+        "lng": 79.53
+      },
+      {
+        "name": "IIM Ahmedabad",
+        "city": "Ahmedabad",
+        "lat": 23.03,
+        "lng": 72.53
+      },
+      {
+        "name": "IIM Amritsar",
+        "city": "Amritsar",
+        "lat": 31.63,
+        "lng": 74.87
+      },
+      {
+        "name": "IIM Bangalore",
+        "city": "Bengaluru",
+        "lat": 12.89,
+        "lng": 77.6
+      },
+      {
+        "name": "IIM Bodh Gaya",
+        "city": "Bodh Gaya",
+        "lat": 24.7,
+        "lng": 84.99
+      },
+      {
+        "name": "IIM Calcutta",
+        "city": "Kolkata",
+        "lat": 22.45,
+        "lng": 88.3
+      },
+      {
+        "name": "IIM Indore",
+        "city": "Indore",
+        "lat": 22.62,
+        "lng": 75.8
+      },
+      {
+        "name": "IIM Jammu",
+        "city": "Jammu",
+        "lat": 32.73,
+        "lng": 74.86
+      },
+      {
+        "name": "IIM Kashipur",
+        "city": "Kashipur",
+        "lat": 29.21,
+        "lng": 78.96
+      },
+      {
+        "name": "IIM Kozhikode",
+        "city": "Kozhikode",
+        "lat": 11.29,
+        "lng": 75.87
+      },
+      {
+        "name": "IIM Lucknow",
+        "city": "Lucknow",
+        "lat": 26.92,
+        "lng": 80.95
+      },
+      {
+        "name": "IIM Nagpur",
+        "city": "Nagpur",
+        "lat": 21.03,
+        "lng": 79.03
+      },
+      {
+        "name": "IIM Raipur",
+        "city": "Raipur",
+        "lat": 21.13,
+        "lng": 81.77
+      },
+      {
+        "name": "IIM Ranchi",
+        "city": "Ranchi",
+        "lat": 23.37,
+        "lng": 85.33
+      },
+      {
+        "name": "IIM Rohtak",
+        "city": "Rohtak",
+        "lat": 28.88,
+        "lng": 76.62
+      },
+      {
+        "name": "IIM Sambalpur",
+        "city": "Sambalpur",
+        "lat": 21.47,
+        "lng": 83.97
+      },
+      {
+        "name": "IIM Shillong",
+        "city": "Shillong",
+        "lat": 25.61,
+        "lng": 91.89
+      },
+      {
+        "name": "IIM Sirmaur",
+        "city": "Sirmaur",
+        "lat": 30.44,
+        "lng": 77.62
+      },
+      {
+        "name": "IIM Tiruchirappalli",
+        "city": "Tiruchirappalli",
+        "lat": 10.76,
+        "lng": 78.81
+      },
+      {
+        "name": "IIM Udaipur",
+        "city": "Udaipur",
+        "lat": 24.53,
+        "lng": 73.7
+      },
+      {
+        "name": "IIM Visakhapatnam",
+        "city": "Visakhapatnam",
+        "lat": 17.81,
+        "lng": 83.21
+      },
+      {
+        "name": "AIIMS New Delhi",
+        "city": "New Delhi",
+        "lat": 28.567,
+        "lng": 77.21
+      },
+      {
+        "name": "Anna University",
+        "city": "Chennai",
+        "lat": 13.011,
+        "lng": 80.235
+      },
+      {
+        "name": "Ashoka University",
+        "city": "Sonipat",
+        "lat": 28.95,
+        "lng": 77.1
+      },
+      {
+        "name": "BITS Pilani",
+        "city": "Pilani",
+        "lat": 28.36,
+        "lng": 75.59
+      },
+      {
+        "name": "BITS Pilani, Goa",
+        "city": "Goa",
+        "lat": 15.39,
+        "lng": 73.88
+      },
+      {
+        "name": "BITS Pilani, Hyderabad",
+        "city": "Hyderabad",
+        "lat": 17.55,
+        "lng": 78.57
+      },
+      {
+        "name": "Christ University",
+        "city": "Bengaluru",
+        "lat": 12.934,
+        "lng": 77.606
+      },
+      {
+        "name": "College of Engineering Pune",
+        "city": "Pune",
+        "lat": 18.53,
+        "lng": 73.86
+      },
+      {
+        "name": "Delhi Technological University",
+        "city": "Delhi",
+        "lat": 28.75,
+        "lng": 77.118
+      },
+      {
+        "name": "Faculty of Management Studies (FMS)",
+        "city": "Delhi",
+        "lat": 28.69,
+        "lng": 77.21
+      },
+      {
+        "name": "Fergusson College",
+        "city": "Pune",
+        "lat": 18.52,
+        "lng": 73.84
+      },
+      {
+        "name": "Hindu College",
+        "city": "Delhi",
+        "lat": 28.686,
+        "lng": 77.211
+      },
+      {
+        "name": "IIFT Delhi",
+        "city": "New Delhi",
+        "lat": 28.54,
+        "lng": 77.17
+      },
+      {
+        "name": "IIIT Bangalore",
+        "city": "Bengaluru",
+        "lat": 12.845,
+        "lng": 77.663
+      },
+      {
+        "name": "IIIT Delhi",
+        "city": "New Delhi",
+        "lat": 28.546,
+        "lng": 77.273
+      },
+      {
+        "name": "IIIT Hyderabad",
+        "city": "Hyderabad",
+        "lat": 17.445,
+        "lng": 78.349
+      },
+      {
+        "name": "IISc Bengaluru",
+        "city": "Bengaluru",
+        "lat": 13.02,
+        "lng": 77.57
+      },
+      {
+        "name": "IISER Pune",
+        "city": "Pune",
+        "lat": 18.547,
+        "lng": 73.807
+      },
+      {
+        "name": "Indian School of Business (ISB)",
+        "city": "Hyderabad",
+        "lat": 17.43,
+        "lng": 78.34
+      },
+      {
+        "name": "Jadavpur University",
+        "city": "Kolkata",
+        "lat": 22.5,
+        "lng": 88.37
+      },
+      {
+        "name": "Lady Shri Ram College",
+        "city": "New Delhi",
+        "lat": 28.565,
+        "lng": 77.24
+      },
+      {
+        "name": "Loyola College",
+        "city": "Chennai",
+        "lat": 13.063,
+        "lng": 80.233
+      },
+      {
+        "name": "Manipal Institute of Technology",
+        "city": "Manipal",
+        "lat": 13.35,
+        "lng": 74.79
+      },
+      {
+        "name": "MDI Gurgaon",
+        "city": "Gurugram",
+        "lat": 28.46,
+        "lng": 77.07
+      },
+      {
+        "name": "Miranda House",
+        "city": "Delhi",
+        "lat": 28.69,
+        "lng": 77.209
+      },
+      {
+        "name": "NALSAR University of Law",
+        "city": "Hyderabad",
+        "lat": 17.58,
+        "lng": 78.6
+      },
+      {
+        "name": "National Institute of Design",
+        "city": "Ahmedabad",
+        "lat": 23.02,
+        "lng": 72.57
+      },
+      {
+        "name": "NIFT Delhi",
+        "city": "New Delhi",
+        "lat": 28.55,
+        "lng": 77.18
+      },
+      {
+        "name": "NLSIU Bengaluru",
+        "city": "Bengaluru",
+        "lat": 12.95,
+        "lng": 77.52
+      },
+      {
+        "name": "NSUT Delhi",
+        "city": "New Delhi",
+        "lat": 28.61,
+        "lng": 77.038
+      },
+      {
+        "name": "Presidency University",
+        "city": "Kolkata",
+        "lat": 22.575,
+        "lng": 88.363
+      },
+      {
+        "name": "SIBM Pune",
+        "city": "Pune",
+        "lat": 18.54,
+        "lng": 73.73
+      },
+      {
+        "name": "Shri Ram College of Commerce",
+        "city": "Delhi",
+        "lat": 28.685,
+        "lng": 77.208
+      },
+      {
+        "name": "Sri Venkateswara College",
+        "city": "New Delhi",
+        "lat": 28.588,
+        "lng": 77.168
+      },
+      {
+        "name": "SRM Institute of Science and Technology",
+        "city": "Chennai",
+        "lat": 12.82,
+        "lng": 80.04
+      },
+      {
+        "name": "St. Stephen's College",
+        "city": "Delhi",
+        "lat": 28.685,
+        "lng": 77.211
+      },
+      {
+        "name": "St. Xavier's College, Kolkata",
+        "city": "Kolkata",
+        "lat": 22.548,
+        "lng": 88.354
+      },
+      {
+        "name": "VIT Vellore",
+        "city": "Vellore",
+        "lat": 12.97,
+        "lng": 79.16
+      },
+      {
+        "name": "XLRI Jamshedpur",
+        "city": "Jamshedpur",
+        "lat": 22.79,
+        "lng": 86.2
+      }
+    ],
+    "defaultHandle": "kabir.pgdm26",
+    "demoCode": "246810",
+    "features": [
+      {
+        "icon": "🤝",
+        "big": "One cart",
+        "small": "for the whole wing, one delivery"
+      },
+      {
+        "icon": "🧾",
+        "big": "Split the bill",
+        "small": "split to the rupee, each friend pays from their own UPI",
+        "demo": true
+      },
+      {
+        "icon": "🧠",
+        "big": "Fits every budget",
+        "small": "veg, non-veg, ₹250 or ₹400"
+      },
+      {
+        "icon": "🏷️",
+        "big": "Student deals",
+        "small": "from brands, only for verified students"
+      }
+    ],
+    "userLocation": {
+      "label": "Andheri West, Mumbai",
+      "lat": 19.1245,
+      "lng": 72.833
+    }
+  },
+  "hostelHours": {
+    "title": "Hostel Hours",
+    "sub": "Picked for how students eat",
+    "chips": {
+      "late": "Night Owl",
+      "budget": "Pocket Money",
+      "packs": "Squad Packs",
+      "fav": "Campus Favourites"
+    },
+    "emoji": {
+      "late": "🌙",
+      "budget": "🪙",
+      "packs": "🍱",
+      "fav": "🔥"
+    },
+    "notes": {
+      "late": "Open past 1 am",
+      "budget": "Under ₹150 a head",
+      "packs": "Combos to split",
+      "fav": "Top this week"
+    }
+  },
+  "campusTabs": [
+    {
+      "id": "drop",
+      "label": "Campus",
+      "icon": "🎓"
+    },
+    {
+      "id": "out",
+      "label": "Hangouts",
+      "icon": "☕"
+    },
+    {
+      "id": "squads",
+      "label": "Squads",
+      "icon": "👥"
+    },
+    {
+      "id": "cup",
+      "label": "Cup",
+      "icon": "🏆"
+    }
+  ],
+  "brand": {
+    "name": "Campus",
+    "full": "Swiggy Campus",
+    "tagline": "Order together. Pay your own share.",
+    "by": "by Swiggy"
+  },
+  "people": [
+    {
+      "id": "kabir",
+      "name": "Kabir",
+      "you": true,
+      "color": "#FC8019",
+      "diet": "nonveg",
+      "budget": 330,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan",
+      "color": "#5B8DEF",
+      "diet": "nonveg",
+      "budget": 320,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "color": "#E85D9E",
+      "diet": "veg",
+      "budget": 300,
+      "craving": "paneer",
+      "vote": "momos",
+      "drink": false
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "color": "#2BAE66",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "pizza",
+      "vote": "burger",
+      "drink": true
+    },
+    {
+      "id": "sneha",
+      "name": "Sneha",
+      "color": "#9B6DD6",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true,
+      "shareWith": "ananya"
+    },
+    {
+      "id": "ananya",
+      "name": "Ananya",
+      "color": "#E0A526",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": false,
+      "shareWith": "sneha"
+    },
+    {
+      "id": "meera",
+      "name": "Meera",
+      "color": "#00A6A6",
+      "diet": "veg",
+      "budget": 280,
+      "craving": "paneer",
+      "vote": "chinese",
+      "drink": false
+    },
+    {
+      "id": "dev",
+      "name": "Dev",
+      "color": "#7A5CFA",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "ishita",
+      "name": "Ishita",
+      "color": "#F25C54",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "tara",
+      "name": "Tara",
+      "color": "#3D8BFD",
+      "diet": "veg",
+      "budget": 320,
+      "craving": "pizza",
+      "vote": "rolls",
+      "drink": true
+    },
+    {
+      "id": "nikhil",
+      "name": "Nikhil",
+      "color": "#2BAE66",
+      "diet": "nonveg",
+      "budget": 320,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "aisha",
+      "name": "Aisha",
+      "color": "#E0A526",
+      "diet": "nonveg",
+      "budget": 280,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": false
+    },
+    {
+      "id": "zoya",
+      "name": "Zoya",
+      "color": "#C2185B",
+      "diet": "veg",
+      "budget": 280,
+      "craving": "paneer",
+      "vote": "biryani",
+      "drink": false
+    },
+    {
+      "id": "arnav",
+      "name": "Arnav",
+      "color": "#5B8DEF",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "kriti",
+      "name": "Kriti",
+      "color": "#9B6DD6",
+      "diet": "veg",
+      "budget": 300,
+      "craving": "paneer",
+      "vote": "pizza",
+      "drink": false
+    },
+    {
+      "id": "vikram",
+      "name": "Vikram",
+      "color": "#00897B",
+      "diet": "nonveg",
+      "budget": 320,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "sid",
+      "name": "Sid",
+      "color": "#F4511E",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "rahul",
+      "name": "Rahul",
+      "color": "#3949AB",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "aman",
+      "name": "Aman",
+      "color": "#6D4C41",
+      "diet": "veg",
+      "budget": 280,
+      "craving": "paneer",
+      "vote": "biryani",
+      "drink": false
+    },
+    {
+      "id": "karan",
+      "name": "Karan",
+      "color": "#8E24AA",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": true
+    },
+    {
+      "id": "yash",
+      "name": "Yash",
+      "color": "#43A047",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "pizza",
+      "vote": "pizza",
+      "drink": true
+    },
+    {
+      "id": "neel",
+      "name": "Neel",
+      "color": "#1E88E5",
+      "diet": "nonveg",
+      "budget": 300,
+      "craving": "biryani",
+      "vote": "biryani",
+      "drink": false
+    }
+  ],
+  "outAbout": {
+    "title": "Student tables near campus",
+    "sub": "Live Dineout tables",
+    "chips": {
+      "study": "☕ Study cafés",
+      "budget": "🪙 Under ₹800 for two",
+      "hours": "🕒 3–7 pm tables",
+      "celebrate": "🎉 Celebrations"
+    },
+    "queries": {
+      "study": "cafe",
+      "budget": "cafe",
+      "hours": "cafe",
+      "celebrate": "rooftop"
+    }
+  },
+  "account": {
+    "name": "Kabir",
+    "phone": "+91 98••• ••001",
+    "email": "kabir.pgdm26@spjimr.org",
+    "programme": "PGDM 2026–28",
+    "studentId": "SPJ-26-0412",
+    "verifiedVia": "Swiggy Student Rewards"
+  },
+  "consent": {
+    "displayOptions": [
+      {
+        "id": "name",
+        "label": "Show my name",
+        "sub": "e.g. Kabir"
+      },
+      {
+        "id": "initials",
+        "label": "Initials only",
+        "sub": "e.g. K."
+      },
+      {
+        "id": "anon",
+        "label": "Stay anonymous",
+        "sub": "Counted, never shown"
+      }
+    ]
+  }
+}

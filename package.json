@@ -1,0 +1,31 @@
+{
+  "name": "swiggy-campus-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Swiggy Campus - Food for Thought 2.0 prototype. Runs live on Swiggy MCP locally; the Vercel copy runs on saved Swiggy data.",
+  "scripts": {
+    "dev": "concurrently -k -n server,app -c yellow,cyan \"node server/index.js\" \"vite --port 5173 --open\"",
+    "server": "node server/index.js",
+    "app": "vite --port 5173",
+    "build": "vite build",
+    "test": "node tests/split.test.js && node tests/parsers.test.js && node tests/decider.test.js",
+    "predev": "node scripts/cleanup.mjs",
+    "fresh-login": "node scripts/cleanup.mjs --logout && npm run dev"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "express": "^4.21.2",
+    "mcp-remote": "0.19.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.1.2",
+    "vite": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
