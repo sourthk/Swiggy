@@ -44,7 +44,7 @@ export default function Basket({ ctx }) {
       <div style={{ margin: '12px 16px 0' }}>
         {pricing.state === 'loading' && <div className="notice amber">Pricing each restaurant live on Swiggy, one cart at a time…</div>}
         {pricing.state === 'done' && allLive && <div className="notice green">Live bill from Swiggy at {at}: real fees, taxes and the best coupon. Carts emptied after pricing.</div>}
-        {pricing.state === 'done' && !allLive && <div className="notice amber">{liveCount ? `${liveCount} of ${sections.length} bills are live from Swiggy. ` : ''}{snapCount ? 'Some use the last saved Swiggy bill. ' : ''}{sections.length - liveCount - snapCount ? 'The rest are estimates until Swiggy responds.' : ''}</div>}
+        {pricing.state === 'done' && !allLive && <div className="notice amber">{liveCount ? `${liveCount} of ${sections.length} bills are live from Swiggy. ` : ''}{snapCount ? 'Some use the last saved Swiggy bill. ' : ''}{sections.length - liveCount - snapCount ? 'Taxes and fees are estimated here; the final bill is confirmed at checkout.' : ''}</div>}
         {pricing.state === 'stale' && <div className="notice amber">Basket changed, so refresh the live bill before locking.</div>}
         {pricing.state === 'error' && <div className="notice amber">Couldn't reach Swiggy ({pricing.error}). Showing estimates.</div>}
         {pricing.errors?.length > 0 && <div className="notice amber" style={{ marginTop: 6 }}>{pricing.errors.join(' · ')}</div>}
