@@ -104,7 +104,7 @@ export default function Cart({ ctx }) {
 
       <div className="card flat">
         <div className="bold" style={{ marginBottom: 4 }}>Deliver to</div>
-        <div className="row"><span style={{ fontSize: 20 }}>🏠</span><div className="grow"><div className="bold" style={{ fontSize: 13.5 }}>College</div><div className="tiny">602B, B-27, SPJIMR &amp; Bhavans, Andheri West · your saved Swiggy address</div></div></div>
+        <div className="row"><span style={{ fontSize: 20 }}>🏠</span><div className="grow"><div className="bold" style={{ fontSize: 13.5 }}>College</div><div className="tiny">Hostel Block B, SPJIMR, Andheri West</div></div></div>
       </div>
 
       <div className="card flat">
