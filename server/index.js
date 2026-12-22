@@ -114,7 +114,7 @@ async function call(server, tool, args = {}) {
   const run = async () => {
     let res;
     try { res = await client.callTool({ name: tool, arguments: args }, undefined, { timeout: HOSTED ? 12000 : 60000 }); } catch (e) {
-      if (is429(e?.message)) { coolUntil[server] = Date.now() + 120000; status[server] = 'live (Swiggy asked us to slow down: saved data for 2 min)'; setTimeout(() => { if (clients[server]) status[server] = 'live'; }, 120000); }
+      if (is429(e?.message) || e?.code === 429) { coolUntil[server] = Date.now() + 120000; status[server] = 'live (Swiggy asked us to slow down: saved data for 2 min)'; setTimeout(() => { if (clients[server]) status[server] = 'live'; }, 120000); }
       throw e;
     }
     // keep the last raw answer per tool, for troubleshooting
@@ -178,7 +178,7 @@ const app = express();
 app.use(express.json());
 
 const wrap = (fn) => async (req, res) => {
-  try { res.json(await fn(req)); } catch (e) { log('error:', e.message); res.status(502).json({ error: e.message }); }
+  try { const out = await fn(req); if (HOSTED && req.method === 'GET') res.set('Cache-Control', out && out.source === 'live' ? 'public, s-maxage=900, stale-while-revalidate=86400' : 'public, s-maxage=60'); res.json(out); } catch (e) { log('error:', e.message); res.status(502).json({ error: e.message }); }
 };
 
 app.get('/api/status', (_req, res) => res.json({ status, campus: CAMPUS, addressId: HOSTED ? null : ADDRESS_ID, offline: OFFLINE, hosted: HOSTED })); app.get('/api/health', async (_req, res) => { const out = {}; for (const name of Object.keys(SERVERS)) out[name] = TOKENS[name] || !HOSTED ? null : 'no token set'; try { await call('food', 'search_restaurants', { addressId: ADDRESS_ID, query: 'pizza' }); out.food = 'live'; } catch (e) { out.food = e.message; } out.dineout = status.dineout; out.scenes = status.scenes; res.json({ hosted: HOSTED, offline: OFFLINE, swiggy: out, checkedAt: new Date().toISOString() }); });
