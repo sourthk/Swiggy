@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { api } from './api.js';
+import { api } from './api.js'; import { PUBLIC, PublicCard } from './PublicCard.jsx';
 import { DATA, HOST_ID, SQUADS, DECIDER, membersOf } from './mockData.js';
 import { computeShares } from './lib/split.js';
 import { LabelsContext, Toast } from './ui.jsx';
@@ -313,7 +313,7 @@ function OnboardScreen({ ctx }) {
   return <Onboarding ctx={ctx} startAt={ctx.onboardStart} onDone={ctx.finishOnboarding} />;
 }
 
-function Panel({ status, labels, setLabels, screen, vertical, campusTab, go, reset, ready, verified, why, skipLogin, fresh }) {
+function Panel({ status, labels, setLabels, screen, vertical, campusTab, go, reset, ready, verified, why, skipLogin, fresh }) { if (PUBLIC) return <PublicCard status={status} reset={reset} />;
   const st = status?.status || {};
   const dot = (v) => { v = String(v || ''); return !v ? 'err' : v.startsWith('live') ? 'live' : v.startsWith('connecting') ? 'connecting' : (v === 'offline' || v.startsWith('cooling')) ? 'offline' : 'err'; };
   const [waitNote, setWaitNote] = useState('');
