@@ -2,7 +2,7 @@
 // and shows, per screen, which Swiggy MCP server and tool each click reaches.
 // The presenter panel shows on localhost, or with ?presenter in the address.
 import React, { useState, useSyncExternalStore } from 'react';
-import './inspector.css';
+import './inspector.css'; import { PublicCard } from './PublicCard.jsx';
 
 export const PUBLIC = typeof window !== 'undefined'
   && !['localhost', '127.0.0.1'].includes(window.location.hostname)
@@ -123,12 +123,13 @@ function hl(code) {
   return esc.replace(KW, (all, c, s, k, n) => (c ? `<i class="t-c">${c}</i>` : s ? `<i class="t-s">${s}</i>` : k ? `<i class="t-k">${k}</i>` : `<i class="t-n">${n}</i>`));
 }
 
-const LEGEND = [['ui', 'UI'], ['api', 'API route'], ['fn', 'function'], ['mcp', 'MCP server'], ['tool', 'tool'], ['logic', 'logic'], ['sim', 'simulated'], ['stop', 'blocked']];
+const TAG = { ui: 'UI', api: 'API', fn: 'Function', mcp: 'MCP server', tool: 'MCP tool', logic: 'Logic', sim: 'Simulated', stop: 'Blocked' };
 
 export function Inspector({ status, reset, screen, vertical, campusTab }) {
   const entries = useSyncExternalStore(subscribe, () => log);
   const [open, setOpen] = useState(null);
   const key = screen === 'home' ? (vertical === 'campus' ? `home:campus:${campusTab}` : 'static') : screen;
+  if (key === 'static') return <PublicCard status={status} reset={reset} />;
   const info = S[key] || S.static;
   const st = (status && status.status) || {};
   const busy = entries.find((e) => e.state === 'pending');
@@ -137,60 +138,48 @@ export function Inspector({ status, reset, screen, vertical, campusTab }) {
   const cached = entries.filter((e) => srcOf(e) === 'cache').length;
   return (
     <aside className="ins">
-      <div className="ins-top">
-        <span className="ins-title"><img src="/favicon.svg" alt="" />swiggy-campus <b>/ backend</b></span>
-        <span className="ins-env">vercel function</span>
-      </div>
+      <img className="ins-logo" src="/favicon.svg" alt="" />
+      <div className="ins-kick">Behind this screen <code>{key}</code></div>
+      <h1 className="ins-title">{info.t}</h1>
+      <p className="ins-lede">{info.d}</p>
       <div className="ins-mcp">
         {['food', 'dineout', 'scenes'].map((k) => {
           const v = String(st[k] || '');
           const ok = v.startsWith('live') || v === 'ready';
-          return <span key={k} className={`i-chip ${ok ? 'i-ok' : ''} ${busyServer === k ? 'i-busy' : ''}`}><i />mcp.swiggy.com/{k}</span>;
+          return <span key={k} className={`i-chip ${ok ? 'i-ok' : ''} ${busyServer === k ? 'i-busy' : ''}`}><i />{k}</span>;
         })}
+        <span className="i-chip-note">Swiggy MCP servers</span>
       </div>
 
-      <div className="ins-sec">
-        <div className="ins-h"><span>screen</span><code>{key}</code></div>
-        <div className="ins-name">{info.t}</div>
-        <p className="ins-d">{info.d}</p>
-      </div>
-
-      <div className="ins-sec">
-        <div className="ins-h"><span>request path</span></div>
+      <div className="ins-scroll">
+        <div className="ins-h">Request path</div>
         <ol className="i-flow">
           {info.flow.map(([k, label, sub], i) => (
-            <li key={i} className={`i-n k-${k} ${busy && (k === 'mcp' || k === 'tool' || k === 'api' || k === 'fn') ? 'i-on' : ''}`}>
-              <i className="i-dot" /><span className="i-lab">{label}</span>{sub && <span className="i-sub">{sub}</span>}
+            <li key={i} className={`k-${k} ${busy && (k === 'mcp' || k === 'tool' || k === 'api' || k === 'fn') ? 'i-on' : ''}`}>
+              <span className="i-lab">{label}</span>{sub && <span className="i-sub">{sub}</span>}<span className="i-tag">{TAG[k]}</span>
             </li>
           ))}
         </ol>
-        <div className="i-legend">{LEGEND.map(([k, l]) => <span key={k} className={`k-${k}`}><i />{l}</span>)}</div>
-      </div>
 
-      <div className="ins-sec">
-        <div className="ins-h"><span>code</span><code>server/index.js</code></div>
+        <div className="ins-h">Code <code>server/index.js</code></div>
         <pre className="i-code" dangerouslySetInnerHTML={{ __html: hl(info.code) }} />
-      </div>
 
-      <div className="ins-sec i-grow">
-        <div className="ins-h"><span>network</span><code>{entries.length} calls · {live} live · {cached} cached</code></div>
+        <div className="ins-h">Network <code>{entries.length} calls · {live} live · {cached} cached</code></div>
         <div className="i-net">
-          {!entries.length && <div className="i-empty">No requests yet. Open Campus and tap around: every call to Swiggy shows up here.</div>}
+          {!entries.length && <div className="i-empty">No requests yet on this visit. Every call to Swiggy shows up here as it happens.</div>}
           {entries.map((e) => {
             const r = route(e.method, e.url);
             const src = srcOf(e);
             return (
               <div key={e.id} className={`i-req i-${e.state}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
                 <div className="i-r1">
-                  <span className="i-tm">{e.at.toLocaleTimeString('en-GB')}</span>
                   <span className="i-mt">{e.method}</span>
                   <span className="i-ur">{decodeURIComponent(e.url)}</span>
-                  <span className="i-st">{e.status || '…'}</span>
                   {e.ms != null && <span className="i-ms">{e.ms}ms</span>}
                   {src && <span className={`i-src s-${src}`}>{src === 'snapshot' ? 'saved' : src}</span>}
                 </div>
-                <div className="i-r2">{r.server ? <>→ <b>{r.server}</b>.{r.tool}({fmt(r.args)})</> : <>→ {r.tool}{r.note ? `  // ${r.note}` : ''}</>}</div>
-                <div className="i-r3">← {summary(e)}</div>
+                <div className="i-r2">{r.server ? <>{r.server}.<b>{r.tool}</b>({fmt(r.args)})</> : <>{r.tool}{r.note ? ` · ${r.note}` : ''}</>}</div>
+                <div className="i-r3">{summary(e)}</div>
                 {open === e.id && e.body && <pre className="i-json">{JSON.stringify(e.body, null, 1).slice(0, 900)}</pre>}
               </div>
             );
@@ -199,8 +188,8 @@ export function Inspector({ status, reset, screen, vertical, campusTab }) {
       </div>
 
       <div className="ins-foot">
-        <span>Read-only Swiggy MCP. No orders, bookings or payments are made.</span>
-        <button onClick={reset}>restart demo</button>
+        <button className="pub-reset" onClick={reset}>Start over</button>
+        <p className="pub-fine">Concept prototype. Swiggy MCP is used read-only: no real orders, bookings or payments.</p>
       </div>
     </aside>
   );
