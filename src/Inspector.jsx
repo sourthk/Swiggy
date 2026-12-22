@@ -24,7 +24,7 @@ if (PUBLIC && !window.__inspector) {
     try {
       const res = await orig(input, init);
       const body = await res.clone().json().catch(() => null);
-      Object.assign(e, { state: 'done', status: res.status, ms: Math.round(performance.now() - e.t0), body });
+      Object.assign(e, { state: 'done', vc: res.headers.get('x-vercel-cache'), status: res.status, ms: Math.round(performance.now() - e.t0), body });
       return res;
     } catch (err) {
       Object.assign(e, { state: 'error', error: String(err.message || err) });
@@ -62,7 +62,7 @@ function summary(e) {
   if (Array.isArray(list)) return `${list.length} result${list.length === 1 ? '' : 's'}${list[0] && (list[0].name || list[0].eventName) ? ` · "${list[0].name || list[0].eventName}"` : ''}`;
   return 'ok';
 }
-const srcOf = (e) => (e.body && e.body.cached ? 'cache' : e.body && e.body.source) || (e.state === 'pending' ? 'pending' : '');
+const srcOf = (e) => ((e.body && e.body.cached) || e.vc === 'HIT' || e.vc === 'STALE' ? 'cache' : e.body && e.body.source) || (e.state === 'pending' ? 'pending' : '');
 
 // ---- what each screen does
 const S = {
